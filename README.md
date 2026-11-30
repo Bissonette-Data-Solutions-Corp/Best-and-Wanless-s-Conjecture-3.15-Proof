@@ -21,6 +21,8 @@ lake exe cache get
 lake build
 ```
 
+GitHub also runs the build and the axiom check on a fresh Linux runner. Open a run and select the `verify` job to read its log. [See verification runs](https://github.com/Bissonette-Data-Solutions-Corp/Best-and-Wanless-s-Conjecture-3.15-Proof/actions/workflows/verify.yml)
+
 The first run downloads dependencies and precompiled Mathlib files. `lake build` then compiles `BestWanless315.lean` locally. Wait for `Build completed successfully` and exit code `0`. The last target can take several minutes. Lean may suggest adding a `module` header. That advisory appeared in the successful Windows build.
 
 ## Check the theorem and its axioms
@@ -59,7 +61,7 @@ A `sorry` placeholder used by the theorem would appear as `sorryAx` in this repo
 
 The checked environment uses Lean `4.37.0-rc1` and Mathlib commit `528ca31598184ba635a5304e2fcf628f3f89a68e`. The repository includes the exact revisions of the transitive dependencies. [Lean toolchain](lean-toolchain) · [Lake configuration](lakefile.toml) · [Dependency lockfile](lake-manifest.json)
 
-SHA-256 of `BestWanless315.lean` as verified on Windows:
+The Windows-verified `BestWanless315.lean` has this SHA-256 digest.
 
 ```text
 144b49aad66281a1e3f62ac061cb25f1d528ddc9c30196661b17ca73627ed7a4
