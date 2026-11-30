@@ -1,5 +1,7 @@
 # A four-corner congruence for near-transversals of Latin squares
 
+**[Read the paper (PDF)](Trevor-Bissonette-Proof-of-Best-and-Wanless-Conjecture-3.15.pdf)**
+
 This repository contains a Lean 4 proof of Conjecture 3.15 from Darcy Best and Ian M. Wanless’s *Parity of transversals of Latin squares*. [Read the main theorem](BestWanless315.lean#L1607) · [Browse the full proof](BestWanless315.lean)
 
 For a Latin square $L$ of order $n$, let $t_{rc}$ count the ways to choose one cell from every remaining row and every remaining column after deleting row $r$ and column $c$, with all chosen symbols distinct. For every choice of rows $a,b$ and columns $c,d$, including repeated indices, the proof establishes
