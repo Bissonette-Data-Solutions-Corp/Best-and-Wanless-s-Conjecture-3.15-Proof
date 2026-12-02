@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A four-corner congruence for near-transversals of Latin squares"
+  description: >-
+    This project proves Best and Wanless's Conjecture 3.15: the counts
+    of near-transversals obtained by deleting the row and column at
+    each corner of a rectangle sum to a multiple of four. The proof
+    uses inclusion-exclusion on sets of cells and coefficient
+    cancellation for complementary rectangles.
+  authors:
+    - "Trevor Bissonette"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Trevor Bissonette"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05A15"]
+
+sources:
+  - title: "A four-corner congruence for near-transversals of Latin squares"
+    type: original-proof
+    relationship: other
+    location: "Trevor-Bissonette-Proof-of-Best-and-Wanless-Conjecture-3.15.pdf"
+  - title: "Parity of transversals of Latin squares"
+    authors: ["Darcy Best", "Ian M. Wanless"]
+    type: article
+    id: "https://doi.org/10.5802/alco.103"
+    location: "Algebraic Combinatorics 3 (2020), 539–557, Conjecture 3.15"
+    relationship: background
+    note: "Source of the conjecture, not of its proof."
+
+status:
+  scope: >-
+    Proves the full statement for all finite orders and all row and column
+    indices, including repeated indices. The statement uses natural-number
+    divisibility by four, equivalent to congruence to zero modulo four.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: copilot
+      models: ["ChatGPT (OpenAI; model version not recorded here)"]
+      framework: "ChatGPT and Lean 4"
+      tool_setup: "Conversational AI assistance and local Lean checks."
+  notes: >-
+    Trevor Bissonette initiated and directed the investigation and independently
+    ran the Windows verification. ChatGPT participated in developing the
+    combinatorial argument and writing and testing the Lean formalization.
+
+fidelity:
+  divergences: >-
+    No known weakening. The permutation extending the bijection on the
+    remaining rows and columns uniquely satisfies p r = c. It is used to
+    count the transversals of the deleted-row and deleted-column subarray.
+
+review:
+  status: "Not independently peer reviewed"
+  notes: >-
+    The original proof snapshot was checked locally in Lean and in public
+    Linux CI. These checks do not constitute human peer review.
+
+alignment:
+  namespace: "BestWanless"
+  statements:
+    - source: "Best and Wanless (2020), Conjecture 3.15"
+      lean: "BestWanless.Palomar.conjecture_3_15"
+      module: "Solution"
+      status: "proved"
+      note: "Direct wrapper around BestWanless.conjecture_3_15."
+
+acknowledgements: >-
+  ChatGPT (OpenAI) assisted with proof development and formalization.
+  We use Lean and Mathlib, and credit Darcy Best and Ian M. Wanless
+  for posing the conjecture.

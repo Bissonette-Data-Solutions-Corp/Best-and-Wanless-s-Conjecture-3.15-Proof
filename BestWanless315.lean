@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The four-corner congruence for near-transversals of Latin squares
@@ -21,12 +23,12 @@ The remaining terms depend on too few column variables to survive the alternatin
 
 namespace BestWanless
 
-abbrev Square (n : Nat) := Fin n → Fin n → Fin n
+public abbrev Square (n : Nat) := Fin n → Fin n → Fin n
 
-def IsLatin {n : Nat} (L : Square n) : Prop :=
+@[expose] public def IsLatin {n : Nat} (L : Square n) : Prop :=
   (∀ r c d, L r c = L r d → c = d) ∧ (∀ c r u, L r c = L u c → r = u)
 
-def near {n : Nat} (L : Square n) (r c : Fin n) : Nat :=
+@[expose] public def near {n : Nat} (L : Square n) (r c : Fin n) : Nat :=
   ((Finset.univ : Finset (Fin n → Fin n)).filter fun p =>
     (∀ i j, p i = p j → i = j) ∧ p r = c ∧
       (∀ i j, i ≠ r → j ≠ r → L i (p i) = L j (p j) → i = j)).card
@@ -1604,7 +1606,7 @@ theorem best_wanless_four_corners : Conjecture315 := by
 end BestWanless
 namespace BestWanless
 /-- Conjecture 3.15 in the summand order used in the paper. -/
-theorem conjecture_3_15 {n : Nat} (L : Square n) (hL : IsLatin L) (a b c d : Fin n) :
+public theorem conjecture_3_15 {n : Nat} (L : Square n) (hL : IsLatin L) (a b c d : Fin n) :
     4 ∣ near L a c + near L b c + near L a d + near L b d := by
   simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using
     best_wanless_four_corners n L hL a b c d

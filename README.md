@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF)](Trevor-Bissonette-Proof-of-Best-and-Wanless-Conjecture-3.15.pdf)**
 
-This repository contains a Lean 4 proof of Conjecture 3.15 from Darcy Best and Ian M. Wanless’s *Parity of transversals of Latin squares*. [Read the main theorem](BestWanless315.lean#L1607) · [Browse the full proof](BestWanless315.lean)
+This repository contains a Lean 4 proof of Conjecture 3.15 from Darcy Best and Ian M. Wanless’s *Parity of transversals of Latin squares*. [Read the main theorem](BestWanless315.lean#L1609) · [Browse the full proof](BestWanless315.lean)
 
 For a Latin square $L$ of order $n$, let $t_{rc}$ count the ways to choose one cell from every remaining row and every remaining column after deleting row $r$ and column $c$, with all chosen symbols distinct. For every choice of rows $a,b$ and columns $c,d$, including repeated indices, the proof establishes
 
@@ -25,7 +25,7 @@ lake build
 
 GitHub also runs the build and the axiom check on a fresh Linux runner. Open a run and select the `verify` job to read its log. [See verification runs](https://github.com/Bissonette-Data-Solutions-Corp/Best-and-Wanless-s-Conjecture-3.15-Proof/actions/workflows/verify.yml)
 
-The first run downloads dependencies and precompiled Mathlib files. `lake build` then compiles `BestWanless315.lean` locally. Wait for `Build completed successfully` and exit code `0`. The last target can take several minutes. Lean may suggest adding a `module` header. That advisory appeared in the successful Windows build.
+The first run downloads dependencies and precompiled Mathlib files. `lake build` then compiles `BestWanless315.lean` locally. Wait for `Build completed successfully` and exit code `0`. The proof target can take several minutes. Lean warns about the intentional placeholder in the independent Palomar Challenge; the Solution does not use that placeholder.
 
 ## Check the theorem and its axioms
 
@@ -53,23 +53,36 @@ A `sorry` placeholder used by the theorem would appear as `sorryAx` in this repo
 
 | Part of the argument | Lean declaration |
 | --- | --- |
-| Latin-square hypotheses and deleted-row/column counts | [`IsLatin` and `near`](BestWanless315.lean#L24) |
-| Bijection between the permutation count and sets of cells | [`Bridge.near_eq_cellNear`](BestWanless315.lean#L891) |
-| Four deleted-row/column counts expressed by inclusion–exclusion | [`Bridge.four_eq_axis`](BestWanless315.lean#L1116) |
-| Coefficient identity and cancellation | [`BWQuartet.top_relation`](BestWanless315.lean#L545) and [`BWRectangle.grouped_zero`](BestWanless315.lean#L1526) |
-| Final theorem and worked example | [`BestWanless.conjecture_3_15`](BestWanless315.lean#L1607) and [`exampleFive`](BestWanless315.lean#L1615) |
+| Latin-square hypotheses and deleted-row/column counts | [`IsLatin` and `near`](BestWanless315.lean#L28) |
+| Bijection between the permutation count and sets of cells | [`Bridge.near_eq_cellNear`](BestWanless315.lean#L893) |
+| Four deleted-row/column counts expressed by inclusion–exclusion | [`Bridge.four_eq_axis`](BestWanless315.lean#L1118) |
+| Coefficient identity and cancellation | [`BWQuartet.top_relation`](BestWanless315.lean#L547) and [`BWRectangle.grouped_zero`](BestWanless315.lean#L1528) |
+| Final theorem and worked example | [`BestWanless.conjecture_3_15`](BestWanless315.lean#L1609) and [`exampleFive`](BestWanless315.lean#L1617) |
 
 ## Reproducibility
 
 The checked environment uses Lean `4.37.0-rc1` and Mathlib commit `528ca31598184ba635a5304e2fcf628f3f89a68e`. The repository includes the exact revisions of the transitive dependencies. [Lean toolchain](lean-toolchain) · [Lake configuration](lakefile.toml) · [Dependency lockfile](lake-manifest.json)
 
-The Windows-verified `BestWanless315.lean` has this SHA-256 digest.
+The original Windows-verified file and its checksum are preserved at
+[commit `e235b6c`](https://github.com/Bissonette-Data-Solutions-Corp/Best-and-Wanless-s-Conjecture-3.15-Proof/tree/e235b6c9a70570b3abf39fd3468434065ff81143).
+This branch adds module declarations and exposes the statement interface;
+the mathematical proof is unchanged.
 
-```text
-144b49aad66281a1e3f62ac061cb25f1d528ddc9c30196661b17ca73627ed7a4
-```
+## Palomar verification package
 
-To compare the checksum, use `certutil -hashfile BestWanless315.lean SHA256` on Windows, `shasum -a 256 BestWanless315.lean` on macOS, or `sha256sum BestWanless315.lean` on Linux.
+[`Challenge.lean`](Challenge.lean) states the theorem independently and
+contains one intentional `sorry`. [`Solution.lean`](Solution.lean) imports
+the original proof and does not import the Challenge. The comparator checks
+the theorem statement and the permitted axioms. The Challenge includes
+concrete, auditable definitions rather than definition holes. [`formalization.yaml`](formalization.yaml) documents the
+result and its provenance.
+
+For a local Linux run with bubblewrap and unprivileged user namespaces,
+use `lake exe cache get` followed by `lake comparator --config comparator.json`.
+Palomar's service also registers the external kernels from the pinned Lean
+toolchain. See the [preparation guide](https://palomar-registry.org/how-to-submit)
+and [submission form](https://submit.palomar-registry.org/). This package
+does not itself constitute a registry submission or peer review.
 
 ## Credits and license
 

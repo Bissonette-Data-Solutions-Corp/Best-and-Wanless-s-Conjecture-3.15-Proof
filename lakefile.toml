@@ -1,8 +1,16 @@
 name = "bw315check"
-defaultTargets = ["BestWanless315"]
+defaultTargets = ["BestWanless315", "Challenge", "Solution"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "528ca31598184ba635a5304e2fcf628f3f89a68e"
 [[lean_lib]]
 name = "BestWanless315"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
